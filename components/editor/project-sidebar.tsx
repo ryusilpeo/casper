@@ -18,6 +18,9 @@ export function ProjectSidebar({ isOpen, onClose }: ProjectSidebarProps) {
           but requirements say "not push page content" and "slides in from left".
           We use a fixed position with transition. */}
       <aside
+        id="project-sidebar"
+        aria-hidden={!isOpen}
+        {...(!isOpen ? { inert: true } : {})}
         className={cn(
           "fixed top-0 left-0 bottom-0 w-80 bg-bg-elevated border-r border-border-subtle z-[60] transform transition-transform duration-300 ease-in-out flex flex-col shadow-2xl",
           isOpen ? "translate-x-0" : "-translate-x-full"

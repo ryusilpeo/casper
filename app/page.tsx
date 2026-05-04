@@ -1,42 +1,26 @@
 "use client";
 
-import * as React from "react";
-import { EditorNavbar } from "@/components/editor/editor-navbar";
-import { ProjectSidebar } from "@/components/editor/project-sidebar";
+import { useAuth } from "@clerk/nextjs";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Home() {
-  const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+  const { isLoaded, userId } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isLoaded) {
+      if (userId) {
+        router.push("/editor");
+      } else {
+        router.push("/sign-in");
+      }
+    }
+  }, [isLoaded, userId, router]);
 
   return (
-    <div className="min-h-screen bg-bg-base text-text-primary">
-      <EditorNavbar 
-        isSidebarOpen={isSidebarOpen} 
-        onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} 
-      />
-      
-      <ProjectSidebar 
-        isOpen={isSidebarOpen} 
-        onClose={() => setIsSidebarOpen(false)} 
-      />
-
-      <main className="pt-14 p-8">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <section>
-            <h1 className="text-4xl font-bold mb-4">Ghost AI Editor Chrome</h1>
-            <p className="text-text-secondary text-lg">
-              This page showcases the base chrome components for the editor.
-              Use the sidebar toggle in the top navbar to open the project sidebar.
-            </p>
-          </section>
-
-          <section className="p-12 border-2 border-dashed border-border-subtle rounded-3xl flex flex-col items-center justify-center text-center">
-            <h2 className="text-2xl font-semibold mb-2">Canvas Area</h2>
-            <p className="text-text-muted">
-              The collaborative canvas will be implemented here in future phases.
-            </p>
-          </section>
-        </div>
-      </main>
+    <div className="min-h-screen bg-bg-base flex items-center justify-center">
+      <div className="animate-pulse text-text-muted">Redirecting...</div>
     </div>
   );
 }
