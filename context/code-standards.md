@@ -24,8 +24,8 @@
 ## Styling
 
 - Use CSS custom property tokens defined in `globals.css` — no raw Tailwind color classes like `zinc-*` or hardcoded hex values.
-- Reference tokens through their Tailwind utility names: `bg-base`, `text-copy-primary`, `border-surface-border`, `text-brand`, etc.
-- Maintain the border radius scale: `rounded-xl` for small elements, `rounded-2xl` for cards, `rounded-3xl` for modals.
+- Reference tokens through their Tailwind utility names: `bg-bg-base`, `text-text-primary`, `border-border-subtle`, `text-accent-primary`, etc.
+- Maintain the border radius scale: `rounded-xl` for small elements (inputs, buttons), `rounded-2xl` for cards, `rounded-3xl` for modals. (Note: standard radius is `0.625rem`, mapped to `rounded-xl`).
 
 ## API Routes
 

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { PanelLeftOpen, PanelLeftClose } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { UserButton } from "@clerk/nextjs";
 
 interface EditorNavbarProps {
   isSidebarOpen: boolean;
@@ -18,6 +19,8 @@ export function EditorNavbar({ isSidebarOpen, onToggleSidebar }: EditorNavbarPro
           variant="ghost"
           size="icon"
           onClick={onToggleSidebar}
+          aria-expanded={isSidebarOpen}
+          aria-controls="project-sidebar"
           className="text-text-secondary hover:text-text-primary"
         >
           {isSidebarOpen ? (
@@ -35,8 +38,8 @@ export function EditorNavbar({ isSidebarOpen, onToggleSidebar }: EditorNavbarPro
       </div>
 
       {/* Right Section */}
-      <div className="flex-1 flex justify-end">
-        {/* Empty for now */}
+      <div className="flex-1 flex justify-end items-center">
+        <UserButton />
       </div>
     </nav>
   );
